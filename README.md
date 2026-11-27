@@ -13,3 +13,12 @@ Für Amazon DE, Reichelt und yournextit werden die Planungspreise manuell gepfle
 Für Reichelt sind die IDs `pi` (Raspberry-Pi-Bundle 263082) und `icy` (ICY BOX 191362). Der geplante Reichelt-Versand fällt nur an, wenn noch mindestens einer dieser Artikel fehlt. Aktuelle Versandkosten siehst du beim Händler.
 
 Die alte leere `prices.json` aus früheren Versionen wird nicht mehr verwendet.
+
+## Rack drehen
+
+Ziehe das Modell mit Maus oder Finger. Du kannst es auch fokussieren und mit den Pfeiltasten drehen. Unter **Ansicht** findest du feste Positionen für vorne, hinten, links, rechts, oben und unten. Das Modell ist eine frei drehbare Illustration der geplanten Anordnung. Details der Montage und Rückverkabelung sind vereinfacht.
+
+## Aktualisierung auf GitHub Pages
+
+Lade `index.html`, `styles.css`, `rack-model.js` und `app.js` gemeinsam in denselben Veröffentlichungsordner hoch. Die Startseite verweist auf versionierte CSS- und JavaScript-Adressen, damit der Browser bei einem Update die passenden Dateien anfordert. Öffne nach erfolgreichem Pages-Deployment die veröffentlichte Seite.
+

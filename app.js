@@ -23,9 +23,9 @@
     get('theme').value = theme;
   }
 
-  const parts = [...root.querySelectorAll('[data-part]')];
-  const hardware = Object.fromEntries(parts.map(part => [part.dataset.part, part]));
-  const partFor = id => id === 't1' || id === 't2' ? hardware.rack : hardware[id];
+  const viewer = createRackViewer(get('model'), get('view'), part => select(part === 'rack' ? rack : part));
+  const updateModel = () => viewer.update(rack, selected, owned.has('hdd'));
+
   const fit = {
     t1:'Bei getrennten Ablagen muss die 2-HE-Blindblende entfallen. Die gezeigte Variante mit Blende setzt eine geteilte Ablage voraus.',
     t2:'Rund 5 HE für ICY BOX, Ablage und Belüftung. Die Festplatte muss 3,5-Zoll-SATA sein.'
@@ -36,6 +36,7 @@
     const item = products[id];
     const link = get('link');
     get('product-name').textContent = id === 'hdd' ? '1-TB-HDD' : item.name;
+    get('model-selection').textContent = get('product-name').textContent;
     get('variant').textContent = item.variant ?? '';
     get('detail').textContent = id === 'switch' ? '8-Port-Gigabit-Switch fürs lokale Netzwerk.'
       : id === 'hdd' ? 'Belegt einen Schacht der ICY BOX, sofern sie 3,5-Zoll-SATA ist.'
@@ -52,7 +53,7 @@
       : item.url ? 'Planungspreis ' + money(item.planningCents) + priceDate
       : 'Preis offen. Für diesen Artikel ist kein Händlerangebot hinterlegt.';
 
-    parts.forEach(part => part.classList.toggle('hl-lit', part === partFor(id)));
+    updateModel();
     get('rows').querySelectorAll('button').forEach(button =>
       button.setAttribute('aria-pressed', String(button.dataset.product === id)));
   }
@@ -76,13 +77,6 @@
     get('rack-size').textContent = '10 Zoll · ' + (isT2 ? '12 HE' : '8 HE');
     get('t1').setAttribute('aria-pressed', String(!isT2));
     get('t2').setAttribute('aria-pressed', String(isT2));
-    hardware.rack.setAttribute('aria-label', 'Schematische Rackfront mit Touchscreen, Patchpanel, fünf Kabeln, Switch, Dell, Pi und Steckdosenleiste. ' +
-      (isT2 ? 'Mit ICY BOX und zwei Laufwerksschächten.' : 'Mit 2-HE-Blindblende.'));
-    hardware.icy.hidden = !isT2;
-    hardware.blank.hidden = isT2;
-    hardware.hdd.classList.toggle('is-loaded', owned.has('hdd'));
-    get('drive-state').textContent = owned.has('hdd') ? '1 TB · bei passender SATA-HDD' : 'Schacht 1 · frei';
-
     const activeProduct = document.activeElement?.dataset.product;
     get('rows').replaceChildren(...items.map(id => {
       const item = products[id];
@@ -102,12 +96,6 @@
     if (items.includes(activeProduct)) get('rows').querySelector('[data-product="' + activeProduct + '"]').focus();
   }
 
-  for (const ports of root.querySelectorAll('[data-ports]')) {
-    const count = Number(ports.dataset.ports);
-    ports.style.setProperty('--ports', count);
-    ports.append(...Array.from({length:count}, () => document.createElement('i')));
-  }
-
   for (const id of ['t1','t2']) {
     get(id).addEventListener('click', () => {
       if (rack === id) return;
@@ -124,6 +112,7 @@
   get('theme').addEventListener('change', event => {
     theme = event.currentTarget.value;
     setTheme();
+    updateModel();
     save();
   });
   setTheme();

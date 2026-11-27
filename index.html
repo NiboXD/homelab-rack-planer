@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dein Homelab im Detail</title>
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=cb15eb907c31">
 </head>
 <body>
 <section id="homelab-showcase" data-theme="dark" aria-labelledby="hl-title">
@@ -28,27 +28,28 @@
     </div>
     <div class="hl-layout">
       <section class="hl-panel" aria-labelledby="hl-rack-title">
-        <div class="hl-panel-header"><h2 id="hl-rack-title">Schematische Frontansicht</h2><span id="hl-rack-size"></span></div>
+        <div class="hl-panel-header"><h2 id="hl-rack-title">Rackansicht</h2><span id="hl-rack-size"></span></div>
         <figure>
           <div class="hl-stage">
-            <div class="hl-rack" data-part="rack" role="img">
-              <div class="hl-screen hl-hardware" data-part="display">
-                <div class="hl-display"><b>Homelab</b><small>Beispielanzeige</small><div class="hl-display-grid"><span>Home Assistant</span><span>Serverdienste</span><span>Netzwerk</span></div></div>
-              </div>
-              <div class="hl-jack-panel hl-hardware" data-part="panel"><small>CAT 6 · PATCHPANEL</small><div class="hl-ports" data-ports="12"></div></div>
-              <div class="hl-network">
-                <div class="hl-wires" data-part="cables"><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="hl-switch hl-hardware" data-part="switch"><small>TP-Link TL-SG108</small><div class="hl-ports" data-ports="8"></div></div>
-              </div>
-              <div class="hl-shelf">
-                <div class="hl-dell hl-hardware" data-part="dell"><small>Dell OptiPlex 5090 Micro</small><div class="hl-dell-face"><i></i><i></i><i></i></div></div>
-                <div class="hl-pi hl-hardware" data-part="pi"><small>Raspberry Pi 4</small><div class="hl-pi-face"><i></i><i></i><i></i><i></i></div></div>
-              </div>
-              <div class="hl-blank hl-hardware" data-part="blank"><small>GeeekPi · 2-HE-Blindblende</small></div>
-              <div class="hl-power hl-hardware" data-part="power"><small>DIGITUS · 4 × Schuko</small><div class="hl-sockets"><i></i><i></i><i></i><i></i></div></div>
-              <div class="hl-drive-shelf" data-part="icy" hidden><div class="hl-drive hl-hardware"><small>ICY BOX IB-RD3621U3</small><div class="hl-bays"><div class="hl-bay" data-part="hdd"><i></i><span id="hl-drive-state"></span></div><div class="hl-bay"><i></i><span>Schacht 2 · frei</span></div></div></div></div>
-            </div>
+            <canvas id="hl-model" tabindex="0" aria-label="3D-Rackmodell. Mit Pfeiltasten drehen." aria-describedby="hl-model-help">
+              Die Bauteile und ihre Details findest du in der Einkaufsliste.
+            </canvas>
           </div>
+          <div class="hl-rotation">
+            <p id="hl-model-help">Teil anklicken. Zum Drehen ziehen oder die Pfeiltasten nutzen.</p>
+            <label for="hl-view">Ansicht</label>
+            <select id="hl-view">
+              <option value="perspective">Schrägansicht</option>
+              <option value="front">Vorne</option>
+              <option value="back">Hinten</option>
+              <option value="left">Links</option>
+              <option value="right">Rechts</option>
+              <option value="top">Oben</option>
+              <option value="bottom">Unten</option>
+              <option value="custom" disabled>Freie Ansicht</option>
+            </select>
+          </div>
+          <p class="hl-model-selection"><a href="#hl-product-name" id="hl-model-selection" aria-live="polite"></a></p>
           <figcaption><p id="hl-fit"></p><p>Die tatsächliche Montage hängt von Ablagen, Steckern und Kabeln ab.</p></figcaption>
         </figure>
       </section>
@@ -223,6 +224,7 @@
   }
 }
 </script>
-<script src="./app.js" defer></script>
+<script src="./rack-model.js?v=23f183dfb1d1" defer></script>
+<script src="./app.js?v=02526c1ecb30" defer></script>
 </body>
 </html>
