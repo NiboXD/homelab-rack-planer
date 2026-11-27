@@ -8,10 +8,9 @@ const index = read('index.html').replace(/<script type="application\/json" id="h
 save('index.html', index);
 
 if (process.argv.includes('--preview')) {
-  const css = read('styles.css').replace(/^body[^\n]+\n/, '');
+  const css = read('styles.css').replace(/^body[^\n]+\n/, '').replace('min-height:100vh;', '');
   const app = read('app.js')
-    .replace("JSON.parse(document.getElementById('hl-products').textContent)", () => data)
-    .replace(/  \/\/ The inline version[\s\S]+?\}\)\(\);\s*$/, '})();\n');
-  const body = index.split('<body>')[1].split(embedded)[0].replace(' data-prices', '');
+    .replace("JSON.parse(document.getElementById('hl-products').textContent)", () => data);
+  const body = index.split('<body>')[1].split(embedded)[0];
   save('../homelab-chat-vorschau.html', '<style>\n' + css + '\n</style>\n' + body.trim() + '\n<script>\n' + app + '</script>\n');
 }

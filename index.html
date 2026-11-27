@@ -7,52 +7,66 @@
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<section id="homelab-showcase" data-prices aria-label="Homelab Kosten und Aufbau">
-  <h1>Dein Homelab im Detail</h1>
-  <p class="hl-sub">Rackansicht und Einkaufsliste</p>
-  <div class="viz-row" aria-label="Rack auswählen">
-  <button class="btn btn-secondary" id="hl-t1" type="button" aria-pressed="false">T1 · 8 HE</button>
-  <button class="btn btn-secondary" id="hl-t2" type="button" aria-pressed="true">T2 · 12 HE</button>
-</div>
-<p class="hl-sub hl-plan">Planungsstand</p>
-<div class="hl-summary"><output id="hl-total" aria-live="polite"></output><strong id="hl-height"></strong></div>
-  <p class="hl-sub">Inklusive 5,95 € Reichelt‑Versand. Dell mit kostenlosem Standardversand angesetzt. Amazon‑Versand und zusätzliche Rackböden offen.</p>
-  <div class="viz-row">
-    <button class="btn btn-secondary" id="hl-talk" aria-expanded="false" aria-controls="hl-present" type="button">Vortragsansicht öffnen</button>
-  </div>
-  <p class="hl-sub" id="hl-live" aria-live="polite"></p>
-  <div class="hl-layout">
-    <figure>
-      <h2>Schematische Frontansicht</h2>
-      <div class="hl-rack" data-part="rack" role="img" aria-label="Schematische Front eines schwarzen Racks mit Display, Patchpanel, fünf weißen Kabeln, Switch, Dell, Raspberry Pi, Blindblende und Steckdosenleiste">
-        <div class="hl-part hl-screen" data-part="display">Home Assistant · Serverstatus<small>Smart Home　◦　Medien　◦　Minecraft</small></div>
-        <div class="hl-part" data-part="panel"><span id="hl-panel-label">Patchpanel</span><div class="hl-ports hl-panel-ports" id="hl-ports"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div class="hl-loops" data-part="cables"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="hl-part" data-part="switch">TP‑Link TL-SG108 · vorhanden<div class="hl-ports hl-switch-ports"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div class="hl-shelf"><div class="hl-part" data-part="dell">Dell 5090</div><div class="hl-part" data-part="pi">Raspberry Pi 4</div></div>
-        <div class="hl-part hl-blind" data-part="blank">2‑HE‑Blindblende</div>
-<div class="hl-part" data-part="power">DIGITUS · 4 × Schuko<div class="hl-outlets"><i></i><i></i><i></i><i></i></div></div>
-<div class="hl-part hl-drive" data-part="icy" hidden>
-  <div class="hl-bays" aria-hidden="true"><i></i><i></i></div>
-  <div><strong>ICY BOX IB‑RD3621U3</strong><small>2 × 3,5‑Zoll‑SATA · USB zum Dell</small><small><span data-part="hdd">1 TB · belegt bei 3,5-Zoll-SATA</span><br>Schacht 2 · frei</small></div>
-</div>
-        
+<section id="homelab-showcase" data-theme="dark" aria-labelledby="hl-title">
+  <main class="hl-main">
+    <div class="hl-heading">
+      <h1 id="hl-title">Dein Homelab im Detail</h1>
+      <div class="hl-controls">
+        <label class="hl-theme"><span>Design</span>
+          <select id="hl-theme"><option value="dark">Dunkel</option><option value="light">Hell</option><option value="blueprint">Blueprint</option><option value="forest">Wald</option></select>
+        </label>
+        <div class="hl-switcher" role="group" aria-label="Rackvariante">
+          <button id="hl-t1" type="button" aria-pressed="true">T1 <span>8 HE</span></button>
+          <button id="hl-t2" type="button" aria-pressed="false">T2 <span>12 HE</span></button>
+        </div>
       </div>
-      <figcaption id="hl-fit"></figcaption>
-      <figcaption>Die tatsächliche Montage hängt von Ablagen, Steckern und Kabeln ab.</figcaption>
-    </figure>
-    <section aria-label="Ausgewählte Produkte">
-      <h2>Einkaufsliste</h2>
-      <div class="hl-rows" id="hl-rows"></div>
-      <label id="hl-option"><input type="checkbox" id="hl-included"> Mitgeliefertes T2-Patchpanel nutzen (−21,75 €)</label>
-      <div class="hl-detail" aria-live="polite"><p id="hl-detail"></p><a id="hl-link" target="_blank" rel="noopener noreferrer">Direkt zum Produkt</a><p id="hl-price-detail" class="hl-sub"></p></div>
-    </section>
-  </div>
-  <section class="hl-present" id="hl-present" aria-label="Vortragsansicht" hidden>
-    <h2 id="hl-slide-title"></h2>
-    <p id="hl-slide-text" aria-live="polite"></p>
-    <div class="viz-row"><button class="btn btn-secondary" id="hl-prev" type="button">Zurück</button><span id="hl-step"></span><button class="btn btn-primary" id="hl-next" type="button">Weiter</button></div>
-  </section>
+    </div>
+    <div class="hl-overview" aria-live="polite">
+      <div><span>Noch einzuplanen</span><output id="hl-total"></output><small id="hl-shipping"></small></div>
+      <div><span>Geschätzte Rackbelegung</span><strong id="hl-height"></strong><small id="hl-height-note"></small></div>
+      <div><span>Dein Bestand</span><strong id="hl-inventory"></strong><small>Bauteile dieser Variante</small></div>
+    </div>
+    <div class="hl-layout">
+      <section class="hl-panel" aria-labelledby="hl-rack-title">
+        <div class="hl-panel-header"><h2 id="hl-rack-title">Schematische Frontansicht</h2><span id="hl-rack-size" class="hl-tag"></span></div>
+        <figure>
+          <div class="hl-stage">
+            <div class="hl-rack" data-part="rack" role="img">
+              <div class="hl-screen hl-hardware" data-part="display">
+                <div class="hl-display"><b>Homelab</b><small>Beispielanzeige</small><div class="hl-display-grid"><span>Home Assistant</span><span>Serverdienste</span><span>Netzwerk</span></div></div>
+              </div>
+              <div class="hl-jack-panel hl-hardware" data-part="panel"><small>CAT 6 · PATCHPANEL</small><div class="hl-ports" data-ports="12"></div></div>
+              <div class="hl-network">
+                <div class="hl-wires" data-part="cables"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="hl-switch hl-hardware" data-part="switch"><small>TP-Link TL-SG108</small><div class="hl-ports" data-ports="8"></div></div>
+              </div>
+              <div class="hl-shelf">
+                <div class="hl-dell hl-hardware" data-part="dell"><small>Dell OptiPlex 5090 Micro</small><div class="hl-dell-face"><i></i><i></i><i></i></div></div>
+                <div class="hl-pi hl-hardware" data-part="pi"><small>Raspberry Pi 4</small><div class="hl-pi-face"><i></i><i></i><i></i><i></i></div></div>
+              </div>
+              <div class="hl-blank hl-hardware" data-part="blank"><small>GeeekPi · 2-HE-Blindblende</small></div>
+              <div class="hl-power hl-hardware" data-part="power"><small>DIGITUS · 4 × Schuko</small><div class="hl-sockets"><i></i><i></i><i></i><i></i></div></div>
+              <div class="hl-drive-shelf" data-part="icy" hidden><div class="hl-drive hl-hardware"><small>ICY BOX IB-RD3621U3</small><div class="hl-bays"><div class="hl-bay" data-part="hdd"><i></i><span id="hl-drive-state"></span></div><div class="hl-bay"><i></i><span>Schacht 2 · frei</span></div></div></div></div>
+            </div>
+          </div>
+          <figcaption><p id="hl-fit"></p><p>Die tatsächliche Montage hängt von Ablagen, Steckern und Kabeln ab.</p></figcaption>
+        </figure>
+      </section>
+      <section class="hl-panel hl-purchase" aria-labelledby="hl-list-title">
+        <div class="hl-panel-header"><h2 id="hl-list-title">Einkauf &amp; Bestand</h2></div>
+        <div class="hl-rows" id="hl-rows"></div>
+        <div class="hl-detail" aria-labelledby="hl-product-name">
+          <div class="hl-detail-head"><div><h3 id="hl-product-name"></h3><p id="hl-variant"></p></div>
+            <button id="hl-owned" class="hl-owned" type="button" aria-pressed="false">Vorhanden</button>
+          </div>
+          <p id="hl-detail"></p>
+          <a id="hl-link" class="hl-shop" target="_blank" rel="noopener noreferrer">Zum Produkt bei <span id="hl-merchant"></span></a>
+          <p id="hl-price-detail" class="hl-muted"></p>
+        </div>
+        <p class="hl-note">Planungspreise werden manuell gepflegt. Aktuelle Preise und Versandkosten findest du beim Händler.</p>
+      </section>
+    </div>
+  </main>
 </section>
 <script type="application/json" id="hl-products">
 {
@@ -210,4 +224,3 @@
 <script src="./app.js" defer></script>
 </body>
 </html>
-
