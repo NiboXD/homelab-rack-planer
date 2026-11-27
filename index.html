@@ -4,17 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dein Homelab im Detail</title>
-<link rel="stylesheet" href="./styles.css?v=cb15eb907c31">
+<link rel="stylesheet" href="./styles.css?v=76eb0bea8e88">
 </head>
 <body>
-<section id="homelab-showcase" data-theme="dark" aria-labelledby="hl-title">
+<section id="homelab-showcase" aria-labelledby="hl-title">
   <main class="hl-main">
     <div class="hl-heading">
       <h1 id="hl-title">Dein Homelab im Detail</h1>
       <div class="hl-controls">
-        <label class="hl-theme"><span>Design</span>
-          <select id="hl-theme"><option value="dark">Dunkel</option><option value="light">Hell</option><option value="blueprint">Blueprint</option><option value="forest">Wald</option><option value="graphite">Graphit</option><option value="twilight">Dämmerung</option><option value="sand">Sand</option><option value="ice">Eis</option></select>
-        </label>
         <div class="hl-switcher" role="group" aria-label="Rackvariante">
           <button id="hl-t1" type="button" aria-pressed="true">T1 <strong>8 HE</strong></button>
           <button id="hl-t2" type="button" aria-pressed="false">T2 <strong>12 HE</strong></button>
@@ -36,7 +33,7 @@
             </canvas>
           </div>
           <div class="hl-rotation">
-            <p id="hl-model-help">Teil anklicken. Zum Drehen ziehen oder die Pfeiltasten nutzen.</p>
+            <p id="hl-model-help">Teil antippen oder anklicken. Ziehen zum Drehen. Zoomen mit Mausrad oder zwei Fingern.</p>
             <label for="hl-view">Ansicht</label>
             <select id="hl-view">
               <option value="perspective">Schrägansicht</option>
@@ -48,6 +45,11 @@
               <option value="bottom">Unten</option>
               <option value="custom" disabled>Freie Ansicht</option>
             </select>
+            <div class="hl-zoom" role="group" aria-label="Modellzoom">
+              <button id="hl-zoom-out" type="button" aria-label="Verkleinern">−</button>
+              <output id="hl-zoom" aria-label="Vergrößerung">100 %</output>
+              <button id="hl-zoom-in" type="button" aria-label="Vergrößern">+</button>
+            </div>
           </div>
           <p class="hl-model-selection"><a href="#hl-product-name" id="hl-model-selection" aria-live="polite"></a></p>
           <figcaption><p id="hl-fit"></p><p>Die tatsächliche Montage hängt von Ablagen, Steckern und Kabeln ab.</p></figcaption>
@@ -224,7 +226,7 @@
   }
 }
 </script>
-<script src="./rack-model.js?v=23f183dfb1d1" defer></script>
-<script src="./app.js?v=02526c1ecb30" defer></script>
+<script src="./rack-model.js?v=15e83a5e0cd1" defer></script>
+<script src="./app.js?v=1ab843182c85" defer></script>
 </body>
 </html>

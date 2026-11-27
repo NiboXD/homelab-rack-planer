@@ -1,19 +1,11 @@
-body{margin:0;background:#10161d}
-#homelab-showcase{--bg:#10161d;--panel:#18212b;--inset:#111922;--line:#354352;--ink:#f3f7fa;--muted:#b1bfcc;--accent:#78ddcb;--soft:#203c3c;--on-accent:#102724;color-scheme:dark;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
-#homelab-showcase[data-theme=light]{--bg:#eaf0f4;--panel:#fff;--inset:#f1f5f8;--line:#c8d3de;--ink:#152634;--muted:#475e71;--accent:#086759;--soft:#d9efea;--on-accent:#fff;color-scheme:light}
-#homelab-showcase[data-theme=blueprint]{--bg:#101c36;--panel:#1a2948;--inset:#14213b;--line:#45618d;--ink:#f2f6ff;--muted:#b5c7ea;--accent:#a4c9ff;--soft:#263e65;--on-accent:#14284c}
-#homelab-showcase[data-theme=forest]{--bg:#121d18;--panel:#1c2c24;--inset:#17241d;--line:#40584a;--ink:#eef7ee;--muted:#b8ccb9;--accent:#c4e395;--soft:#334930;--on-accent:#1b2c15}
-#homelab-showcase[data-theme=graphite]{--bg:#191919;--panel:#262626;--inset:#202020;--line:#505050;--ink:#f6f6f6;--muted:#c4c4c4;--accent:#f0c584;--soft:#42362b;--on-accent:#251d11}
-#homelab-showcase[data-theme=twilight]{--bg:#211b32;--panel:#2e2643;--inset:#28203a;--line:#594b70;--ink:#fbf5ff;--muted:#d1c2e5;--accent:#e5baf5;--soft:#4a355b;--on-accent:#2b1836}
-#homelab-showcase[data-theme=sand]{--bg:#faf3e7;--panel:#fff9ee;--inset:#f2e7d6;--line:#d4c5ad;--ink:#34271d;--muted:#685341;--accent:#8a491f;--soft:#efdfc8;--on-accent:#fff;color-scheme:light}
-#homelab-showcase[data-theme=ice]{--bg:#ecf5fa;--panel:#f8fcff;--inset:#e4eff7;--line:#b9d0e1;--ink:#162c3d;--muted:#415d71;--accent:#185f85;--soft:#d6e9f6;--on-accent:#fff;color-scheme:light}
+body{margin:0;background:#191919}
+#homelab-showcase{--bg:#191919;--panel:#262626;--inset:#202020;--line:#505050;--ink:#f6f6f6;--muted:#c4c4c4;--accent:#f0c584;--soft:#42362b;--on-accent:#251d11;color-scheme:dark;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
 #homelab-showcase *{box-sizing:border-box}
 #homelab-showcase [hidden]{display:none!important}
 #homelab-showcase :is(h1,h2,h3,p,figure){margin:0}
 #homelab-showcase :is(button,select){font:inherit;color:inherit;cursor:pointer}
 #homelab-showcase :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.hl-theme span{color:var(--muted);font-size:.875rem}
-.hl-theme select,.hl-switcher button,.hl-owned{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+.hl-switcher button,.hl-owned{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
 .hl-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .hl-heading h1{font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.05;letter-spacing:-.035em;margin-bottom:0}
 .hl-muted,.hl-overview small,figcaption{color:var(--muted)}
@@ -50,7 +42,6 @@ body{margin:0;background:#10161d}
 .hl-shop{display:inline-block;justify-self:start;color:var(--accent);text-underline-offset:3px;padding-block:8px;font-size:.875rem}
 .hl-shop:hover{text-decoration-thickness:2px}
 
-.hl-theme{display:flex;align-items:center;gap:8px}
 #homelab-showcase .hl-note{padding-top:12px;color:var(--muted);font-size:.875rem}
 
 .hl-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
@@ -72,9 +63,6 @@ body{margin:0;background:#10161d}
 
 #hl-model{display:block;width:100%;height:clamp(280px,58vh,580px);cursor:grab;touch-action:none;--model-accent:var(--accent)}
 #hl-model:active{cursor:grabbing}
-#homelab-showcase[data-theme=light] #hl-model{--model-accent:#64dbc5}
-#homelab-showcase[data-theme=sand] #hl-model{--model-accent:#f2bd79}
-#homelab-showcase[data-theme=ice] #hl-model{--model-accent:#8bcdf9}
 .hl-rotation{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;padding-top:12px;color:var(--muted);font-size:.875rem}
 .hl-rotation select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
 #homelab-showcase figcaption{margin-inline:auto}
@@ -82,3 +70,8 @@ body{margin:0;background:#10161d}
 #hl-model:active{cursor:grabbing}
 #homelab-showcase .hl-model-selection{text-align:center;margin-top:6px;font-size:.875rem}
 .hl-model-selection a{color:var(--accent);text-underline-offset:3px}
+
+.hl-zoom{display:flex;align-items:center;gap:8px}
+.hl-zoom button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+#homelab-showcase .hl-zoom button:disabled{opacity:.5;cursor:default}
+.hl-zoom output{min-width:4ch;text-align:center;font-variant-numeric:tabular-nums}

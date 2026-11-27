@@ -1,6 +1,6 @@
 # Dein Homelab im Detail
 
-Entpacke die ZIP und öffne `index.html` per Doppelklick. Für GitHub Pages lade die Dateien aus der ZIP direkt in den Veröffentlichungsordner. Der Planer startet mit T1. Theme und Bestand werden im Browser gespeichert, sofern Browserspeicher verfügbar ist. Im Produktdetail kannst du Bauteile als **Vorhanden** markieren. TP-Link und HDD sind anfangs vorhanden. Wenn du sie abwählst, erscheint „Preis offen“.
+Entpacke die ZIP und öffne `index.html` per Doppelklick. Für GitHub Pages lade die Dateien aus der ZIP direkt in den Veröffentlichungsordner. Der Planer startet mit T1. Der Bestand wird im Browser gespeichert, sofern Browserspeicher verfügbar ist. Im Produktdetail kannst du Bauteile als **Vorhanden** markieren. TP-Link und HDD sind anfangs vorhanden. Wenn du sie abwählst, erscheint „Preis offen“.
 
 ## Planungspreise pflegen
 
@@ -16,9 +16,10 @@ Die alte leere `prices.json` aus früheren Versionen wird nicht mehr verwendet.
 
 ## Rack drehen
 
-Ziehe das Modell mit Maus oder Finger. Du kannst es auch fokussieren und mit den Pfeiltasten drehen. Unter **Ansicht** findest du feste Positionen für vorne, hinten, links, rechts, oben und unten. Das Modell ist eine frei drehbare Illustration der geplanten Anordnung. Details der Montage und Rückverkabelung sind vereinfacht.
+Ziehe das Modell mit Maus oder Finger. Zoome mit dem Mausrad über dem Rack, mit zwei Fingern auf dem Modell oder mit **−** und **+**. Du kannst es auch fokussieren und mit den Pfeiltasten drehen. Unter **Ansicht** findest du feste Positionen für vorne, hinten, links, rechts, oben und unten. Das Modell ist eine frei drehbare Illustration der geplanten Anordnung. Details der Montage und Rückverkabelung sind vereinfacht.
 
 ## Aktualisierung auf GitHub Pages
 
 Lade `index.html`, `styles.css`, `rack-model.js` und `app.js` gemeinsam in denselben Veröffentlichungsordner hoch. Die Startseite verweist auf versionierte CSS- und JavaScript-Adressen, damit der Browser bei einem Update die passenden Dateien anfordert. Öffne nach erfolgreichem Pages-Deployment die veröffentlichte Seite.
+
 

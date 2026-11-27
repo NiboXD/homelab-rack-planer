@@ -6,24 +6,31 @@
   const money = cents => eur.format(cents / 100);
   const dateFormat = new Intl.DateTimeFormat('de-DE', {dateStyle:'medium', timeZone:'UTC'});
   const storageKey = 'homelab-rack-planer:v1';
-  const themes = [...get('theme').options].map(option => option.value);
   let preferences;
   try { preferences = JSON.parse(localStorage.getItem(storageKey)); } catch { /* Storage is optional. */ }
   const owned = new Set(Array.isArray(preferences?.owned) ? preferences.owned.filter(id => Object.hasOwn(products,id)) : ['switch','hdd']);
-  let theme = themes.includes(preferences?.theme) ? preferences.theme : 'dark';
   let rack = 't1';
   let selected = rack;
 
   function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify({theme, owned:[...owned]})); } catch { /* State still works for this session. */ }
+    try { localStorage.setItem(storageKey, JSON.stringify({owned:[...owned]})); } catch { /* State still works for this session. */ }
   }
 
-  function setTheme() {
-    root.dataset.theme = theme;
-    get('theme').value = theme;
+  const viewer = createRackViewer(get('model'), get('view'), part => select(part === 'rack' ? rack : part), setZoom);
+  const zoomOut = get('zoom-out');
+  const zoomIn = get('zoom-in');
+  let zoom = 100;
+
+  function setZoom(percent) {
+    zoom = Math.max(75, Math.min(175, percent));
+    get('zoom').textContent = Math.round(zoom) + ' %';
+    zoomOut.disabled = zoom <= 75;
+    zoomIn.disabled = zoom >= 175;
+    viewer.setZoom(zoom / 100);
   }
 
-  const viewer = createRackViewer(get('model'), get('view'), part => select(part === 'rack' ? rack : part));
+  zoomOut.addEventListener('click', () => setZoom(zoom - 25));
+  zoomIn.addEventListener('click', () => setZoom(zoom + 25));
   const updateModel = () => viewer.update(rack, selected, owned.has('hdd'));
 
   const fit = {
@@ -109,12 +116,5 @@
     save();
     render();
   });
-  get('theme').addEventListener('change', event => {
-    theme = event.currentTarget.value;
-    setTheme();
-    updateModel();
-    save();
-  });
-  setTheme();
   render();
 })();

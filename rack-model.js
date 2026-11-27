@@ -1,13 +1,16 @@
 /* Model dimensions are in millimeters. The fittings are illustrative. */
-function createRackViewer(canvas, viewSelect, onSelect) {
+function createRackViewer(canvas, viewSelect, onSelect, onZoom) {
   const ctx = canvas.getContext('2d');
-  if (!ctx) return { update() {} };
+  if (!ctx) return { update() {}, setZoom() {} };
 
   const views = {
     perspective: [32, 18], front: [0, 0], back: [180, 0],
     left: [-90, 0], right: [90, 0], top: [0, 90], bottom: [0, -90]
   };
   let yaw, pitch, drag, selected, scene, currentRack, currentHdd, pending;
+  let zoom=1;
+  const touches=new Map();
+  let pinch;
   [yaw, pitch] = views.perspective;
 
   function rgb(color) {
@@ -225,7 +228,7 @@ function createRackViewer(canvas, viewSelect, onSelect) {
     const a=yaw*Math.PI/180, b=pitch*Math.PI/180;
     const cy=Math.cos(a), sy=Math.sin(a), cp=Math.cos(b), sp=Math.sin(b);
     const camera=[sy*cp,sp,cy*cp];
-    const scale=Math.min(width,height)*0.9/scene.size;
+    const scale=Math.min(width,height)*0.9*zoom/scene.size;
     const accent=rgb(getComputedStyle(canvas).getPropertyValue('--model-accent').trim()||'#91d9ef');
 
     function project([x,y,z]){
@@ -335,12 +338,41 @@ function createRackViewer(canvas, viewSelect, onSelect) {
     [yaw,pitch]=views[viewSelect.value];
     redraw();
   });
+  canvas.addEventListener('wheel',e=>{
+    if(!e.deltaY||e.ctrlKey) return;
+    e.preventDefault();
+    const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?canvas.clientHeight:1);
+    onZoom(zoom*100*Math.exp(-delta*0.0016));
+  },{passive:false});
+
+  function fingerDistance() {
+    const [first,second]=touches.values();
+    return Math.hypot(first.clientX-second.clientX,first.clientY-second.clientY);
+  }
+
   canvas.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary||e.button!==0) return;
+    if(e.button!==0) return;
+    if(e.pointerType==='touch'){
+      if(touches.size>=2) return;
+      touches.set(e.pointerId,e);
+      canvas.setPointerCapture(e.pointerId);
+      if(touches.size===2){
+        drag=undefined;
+        pinch={distance:Math.max(1,fingerDistance()),zoom};
+        return;
+      }
+    } else if(!e.isPrimary||touches.size) return;
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
-    canvas.setPointerCapture(e.pointerId);
+    if(e.pointerType!=='touch') canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove',e=>{
+    if(touches.has(e.pointerId)){
+      touches.set(e.pointerId,e);
+      if(pinch){
+        if(touches.size===2) onZoom(pinch.zoom*100*fingerDistance()/pinch.distance);
+        return;
+      }
+    }
     if(!drag){
       if(e.pointerType==='mouse') canvas.classList.toggle('hl-pickable',Boolean(pickAt(e)));
       return;
@@ -352,13 +384,19 @@ function createRackViewer(canvas, viewSelect, onSelect) {
     drag.x=e.clientX;
     drag.y=e.clientY;
   });
+  function clearPointer(e) {
+    touches.delete(e.pointerId);
+    if(!touches.size) pinch=undefined;
+    if(drag?.id===e.pointerId) drag=undefined;
+  }
+
   canvas.addEventListener('pointerup',e=>{
-    if(drag?.id!==e.pointerId) return;
-    const part=drag.moved||Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=6 ? null : pickAt(e);
-    drag=undefined;
+    const part=drag?.id===e.pointerId&&!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6 ? pickAt(e) : null;
+    clearPointer(e);
     if(part) onSelect(part);
   });
-  canvas.addEventListener('lostpointercapture',()=>{drag=undefined;});
+  canvas.addEventListener('pointercancel',clearPointer);
+  canvas.addEventListener('lostpointercapture',clearPointer);
   canvas.addEventListener('keydown',e=>{
     const offsets={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,8],ArrowDown:[0,-8]};
     if(!offsets[e.key]) return;
@@ -368,6 +406,10 @@ function createRackViewer(canvas, viewSelect, onSelect) {
   new ResizeObserver(redraw).observe(canvas);
 
   return {
+    setZoom(value) {
+      zoom=value;
+      redraw();
+    },
     update(rack,id,hdd) {
       if(rack!==currentRack||hdd!==currentHdd){
         scene=build(rack,hdd);
