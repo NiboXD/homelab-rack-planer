@@ -1,0 +1,151 @@
+{
+  "products": {
+    "t1": {
+      "id": "t1",
+      "name": "DeskPi RackMate T1",
+      "planningCents": 11898,
+      "description": "Schwarzes 10‑Zoll‑Rack mit 8 HE und Regalboden.",
+      "url": "https://www.amazon.de/dp/B0FBFDZD4C",
+      "merchant": "Amazon DE",
+      "currency": "EUR",
+      "asin": "B0FBFDZD4C",
+      "variant": "Schwarz · 10 Zoll · 8 HE"
+    },
+    "display": {
+      "id": "display",
+      "name": "GeeekPi Touchscreen",
+      "planningCents": 8499,
+      "description": "7,84 Zoll für die Statusanzeige direkt am Rack.",
+      "url": "https://www.amazon.de/dp/B0F3C5R2BZ",
+      "merchant": "Amazon DE",
+      "currency": "EUR",
+      "asin": "B0F3C5R2BZ",
+      "variant": "7,84 Zoll · 2 HE"
+    },
+    "panel": {
+      "id": "panel",
+      "name": "GeeekPi Patchpanel",
+      "planningCents": 2175,
+      "description": "Zwölf Anschlüsse für die Verkabelung an der Rackfront.",
+      "url": "https://www.amazon.de/dp/B0D5Q6CJ1J",
+      "merchant": "Amazon DE",
+      "currency": "EUR",
+      "asin": "B0D5Q6CJ1J",
+      "variant": "Cat 6 · 12 Ports · 0,5 HE"
+    },
+    "cables": {
+      "id": "cables",
+      "name": "5 weiße Ercielook‑Kabel",
+      "planningCents": 509,
+      "description": "15 cm, klare Stecker. Zwei aktive Verbindungen für Dell und Pi, drei Kabel für die Optik.",
+      "url": "https://www.amazon.de/dp/B0F8BL9MW2",
+      "merchant": "Amazon DE",
+      "currency": "EUR",
+      "asin": "B0F8BL9MW2",
+      "variant": "Cat 6A · weiß · klare Stecker · 15 cm · 5 Stück"
+    },
+    "blank": {
+      "id": "blank",
+      "name": "GeeekPi Blindblende",
+      "planningCents": 1039,
+      "description": "Schließt einen freien 2‑HE‑Ausschnitt an der Front.",
+      "url": "https://www.amazon.de/dp/B0DT42H5MV",
+      "merchant": "Amazon DE",
+      "currency": "EUR",
+      "asin": "B0DT42H5MV",
+      "variant": "Schwarz · 2 HE"
+    },
+    "power": {
+      "id": "power",
+      "name": "DIGITUS Steckdosenleiste",
+      "planningCents": 1508,
+      "description": "Vier Schuko‑Steckdosen im 10‑Zoll‑Format.",
+      "url": "https://www.amazon.de/dp/B09M6W23ZM?sr=8-2",
+      "merchant": "Amazon DE",
+      "currency": "EUR",
+      "asin": "B09M6W23ZM",
+      "variant": "10 Zoll · 1 HE · 4 × Schuko"
+    },
+    "dell": {
+      "id": "dell",
+      "name": "Dell OptiPlex 5090 Micro",
+      "planningCents": 29990,
+      "description": "Hauptserver für Minecraft mit Playit, Jellyfin, Immich, Paperless, Musikserver und Test-VMs.",
+      "url": "https://www.yournextit.de/Dell-Optiplex-5090-Micro-i5-10500T-16GB-256GB",
+      "merchant": "yournextit",
+      "currency": "EUR",
+      "variant": "Generalüberholt · i5-10500T · 16 GB RAM · 256 GB NVMe · ohne Upgrades"
+    },
+    "pi": {
+      "id": "pi",
+      "name": "Raspberry Pi 4 All‑In‑Bundle",
+      "planningCents": 9950,
+      "description": "Home Assistant und DNS-Filter mit Pi-hole oder AdGuard Home.",
+      "url": "https://www.reichelt.de/de/de/shop/produkt/das_reichelt_raspberry_pi_4_b_2_gb_all-in-bundle-263082",
+      "merchant": "Reichelt",
+      "currency": "EUR",
+      "variant": "Raspberry Pi 4 · 2 GB · Netzteil · Gehäuse · 32-GB-microSD"
+    },
+    "t2": {
+      "id": "t2",
+      "name": "DeskPi RackMate T2",
+      "planningCents": 15299,
+      "description": "Schwarzes 10‑Zoll‑Rack mit 12 HE und 260 mm Tiefe.",
+      "url": "https://www.amazon.de/dp/B0FYNM62F7",
+      "merchant": "Amazon DE",
+      "currency": "EUR",
+      "asin": "B0FYNM62F7",
+      "variant": "Schwarz · 10 Zoll · 12 HE · 260 mm"
+    },
+    "icy": {
+      "id": "icy",
+      "name": "ICY BOX IB‑RD3621U3",
+      "planningCents": 7316,
+      "description": "USB‑Gehäuse für zwei 3,5‑Zoll‑SATA‑HDDs. Unten etwa 5 HE inklusive Ablage und Luft einplanen. Deine vorhandene 1‑TB‑HDD ist eingezeichnet, sofern sie 3,5‑Zoll‑SATA ist.",
+      "url": "https://www.reichelt.de/de/de/shop/produkt/externes_2x_3_5_sata_hdd_gehaeuse_usb_3_0_sata-raid-191362",
+      "merchant": "Reichelt",
+      "currency": "EUR",
+      "variant": "IB-RD3621U3 · USB · 2 × 3,5-Zoll-SATA"
+    },
+    "switch": {
+      "id": "switch",
+      "name": "TP-Link TL-SG108",
+      "description": "Vorhandener 8-Port-Switch.",
+      "planningCents": 0,
+      "currency": "EUR"
+    },
+    "hdd": {
+      "id": "hdd",
+      "name": "Vorhandene 1-TB-HDD",
+      "description": "Belegt einen Schacht, sofern sie 3,5-Zoll-SATA ist.",
+      "planningCents": 0,
+      "currency": "EUR"
+    }
+  },
+  "shippingCents": 595,
+  "racks": {
+    "t1": [
+      "t1",
+      "display",
+      "panel",
+      "cables",
+      "switch",
+      "blank",
+      "power",
+      "dell",
+      "pi"
+    ],
+    "t2": [
+      "t2",
+      "display",
+      "panel",
+      "cables",
+      "switch",
+      "power",
+      "dell",
+      "pi",
+      "icy",
+      "hdd"
+    ]
+  }
+}

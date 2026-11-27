@@ -1,0 +1,68 @@
+body{max-width:1100px;margin:0 auto;padding:clamp(14px,4vw,38px);background:#f4f7f9}
+#homelab-showcase{font-family:system-ui,sans-serif;color:var(--foreground,#151e2b);line-height:1.4}
+#homelab-showcase h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.055em;margin:0}
+#homelab-showcase h2{font-size:20px;margin:0 0 10px}
+#homelab-showcase .hl-sub{color:var(--muted-foreground,#526173);margin:4px 0 14px}
+#homelab-showcase .hl-layout{display:grid;grid-template-columns:minmax(235px,.8fr) minmax(300px,1.2fr);gap:32px;margin-top:22px;align-items:start}
+#homelab-showcase figure{margin:0;text-align:center}
+#homelab-showcase figcaption{font-size:12px;margin-top:8px;color:var(--muted-foreground,#526173)}
+#homelab-showcase .hl-rack{position:relative;max-width:440px;margin:auto;padding:13px 19px;background:#222933;border:5px solid #323c4a;border-radius:9px;box-shadow:8px 9px 0 #151a21;color:#f5f7fb;text-align:left}
+#homelab-showcase .hl-rack:before,#homelab-showcase .hl-rack:after{content:"";position:absolute;top:10px;bottom:10px;width:8px;background:radial-gradient(circle,#0d1118 2px,transparent 2.5px) center top/8px 13px repeat-y}
+#homelab-showcase .hl-rack:before{left:3px}#homelab-showcase .hl-rack:after{right:3px}
+#homelab-showcase .hl-part{box-sizing:border-box;margin:3px 0;background:#111721;border:1px solid #3a4555;border-radius:3px;padding:8px;min-height:39px;font-size:14px}
+#homelab-showcase .hl-part.hl-lit{outline:2px solid #79d5ff;outline-offset:1px}
+#homelab-showcase .hl-screen{padding:9px 10px;background:linear-gradient(125deg,#14263d,#193b4d);min-height:86px}
+#homelab-showcase .hl-screen small{display:block;color:#ade3f4;margin-top:4px}
+#homelab-showcase .hl-ports{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:4px}
+#homelab-showcase .hl-ports i{height:9px;background:#080c12;border:1px solid #687382;border-radius:2px}
+#homelab-showcase .hl-ports i:nth-child(-n+5){background:linear-gradient(#dce6ec,#fff);border-color:#fff}
+#homelab-showcase .hl-loops{display:flex;gap:8px;height:34px;padding-left:9px}
+#homelab-showcase .hl-loops i{width:22px;height:27px;border:3px solid #f3f7fb;border-top:0;border-radius:0 0 14px 14px;transform:rotate(-18deg);box-shadow:2px 1px 1px #05070a}
+#homelab-showcase .hl-shelf{display:flex;gap:5px;padding:0;background:transparent;border:0}
+#homelab-showcase .hl-shelf .hl-part{flex:1;min-width:0}
+#homelab-showcase .hl-blind{background:repeating-linear-gradient(175deg,#222a35,#222a35 3px,#252d38 4px)}
+#homelab-showcase .hl-rows{display:grid}
+#homelab-showcase .hl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border,#dce2e8)}
+#homelab-showcase .hl-row .btn{text-align:left;white-space:normal;justify-self:start}
+#homelab-showcase .hl-row strong,#homelab-showcase output{font-variant-numeric:tabular-nums;white-space:nowrap}
+#homelab-showcase output{font-weight:750;font-size:27px}
+#homelab-showcase .hl-detail{min-height:88px;margin-top:12px}
+#homelab-showcase .hl-detail p{margin:0 0 5px}
+#homelab-showcase .hl-present{margin-top:18px;border-top:1px solid var(--border,#dce2e8);padding-top:14px}
+#homelab-showcase .hl-present p{max-width:65ch;margin:0 0 12px}
+@media(max-width:640px){#homelab-showcase .hl-layout{grid-template-columns:1fr;gap:16px}}
+#homelab-showcase .hl-summary{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin:9px 0 0}
+#homelab-showcase .hl-summary output{font-size:clamp(30px,5vw,47px);letter-spacing:-.045em}
+#homelab-showcase .hl-part[hidden]{display:none}
+#homelab-showcase figure{min-width:0}
+#homelab-showcase .hl-drive{min-height:153px;display:grid;grid-template-columns:67px minmax(0,1fr);align-items:center;gap:12px}
+#homelab-showcase .hl-bays{height:110px;border:1px solid #748797;border-radius:4px;padding:6px;display:flex;gap:4px;background:#202e3a}
+#homelab-showcase .hl-bays i{flex:1;border:1px solid #4e657a;border-radius:3px;background:linear-gradient(90deg,#17212b,#405265);position:relative}
+#homelab-showcase .hl-bays i:first-child:after{content:"";width:5px;height:5px;background:#a0deff;border-radius:50%;position:absolute;bottom:7px;left:4px}
+#homelab-showcase .hl-drive small{display:block;color:#b5d6e8}
+#homelab-showcase .hl-loops.hl-lit{outline:2px solid #79d5ff;outline-offset:1px}
+#homelab-showcase .hl-rack.hl-lit{outline:3px solid #79d5ff;outline-offset:2px}
+#homelab-showcase .hl-row [aria-pressed=true],#homelab-showcase .viz-row [aria-pressed=true]{font-weight:750}
+#homelab-showcase [hidden]{display:none!important}
+#homelab-showcase .viz-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#homelab-showcase button{font:inherit;min-height:44px;padding:7px 12px;border:1px solid var(--border,#d4dde6);border-radius:7px;background:var(--card,#fff);color:var(--foreground,#151e2b);cursor:pointer}
+#homelab-showcase button[aria-pressed=true]{background:var(--primary,#173e57);color:var(--primary-foreground,#fff)}
+#homelab-showcase button:disabled{opacity:.55;cursor:default}
+#homelab-showcase :focus-visible{outline:3px solid var(--blue,#2074a3);outline-offset:2px}
+#homelab-showcase .hl-plan{margin:10px 0 0}
+#homelab-showcase .hl-summary{margin-top:0}
+#homelab-showcase .hl-row small{grid-column:1/-1;color:var(--muted-foreground,#526173)}
+#homelab-showcase #hl-option{display:block;margin-top:12px}
+#homelab-showcase .hl-panel-ports{grid-template-columns:repeat(12,1fr)}
+#homelab-showcase .hl-switch-ports i{background:#080c12;border-color:#687382}
+#homelab-showcase .hl-loops i{position:relative;box-sizing:border-box}
+#homelab-showcase .hl-loops i:before,#homelab-showcase .hl-loops i:after{content:"";position:absolute;top:-1px;width:7px;height:8px;border:1px solid #d2e9ef;border-radius:2px;background:repeating-linear-gradient(90deg,#a7c6d2 0 1px,#f5fcff 2px 3px)}
+#homelab-showcase .hl-loops i:before{left:-5px}
+#homelab-showcase .hl-loops i:after{right:-5px}
+#homelab-showcase .hl-blind{min-height:66px}
+#homelab-showcase .hl-drive{border-bottom:5px solid #64717c}
+#homelab-showcase .hl-bays i:last-child{background:repeating-linear-gradient(#151d26 0 4px,#293747 4px 6px)}
+#homelab-showcase [data-part=hdd].hl-lit{outline:2px solid #79d5ff}
+#homelab-showcase .hl-outlets{display:flex;justify-content:space-between;max-width:210px;margin-top:4px}
+#homelab-showcase .hl-outlets i{width:22px;height:22px;border:2px solid #6e7882;border-radius:50%;background:radial-gradient(circle at 30% 50%,#858c95 1px,transparent 2px),radial-gradient(circle at 70% 50%,#858c95 1px,transparent 2px),#0d1116}
+#homelab-showcase a{color:var(--blue,#155b84)}
