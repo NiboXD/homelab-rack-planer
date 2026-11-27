@@ -6,7 +6,7 @@
   const money = cents => eur.format(cents / 100);
   const dateFormat = new Intl.DateTimeFormat('de-DE', {dateStyle:'medium', timeZone:'UTC'});
   const storageKey = 'homelab-rack-planer:v1';
-  const themes = ['dark', 'light', 'blueprint', 'forest'];
+  const themes = [...get('theme').options].map(option => option.value);
   let preferences;
   try { preferences = JSON.parse(localStorage.getItem(storageKey)); } catch { /* Storage is optional. */ }
   const owned = new Set(Array.isArray(preferences?.owned) ? preferences.owned.filter(id => Object.hasOwn(products,id)) : ['switch','hdd']);
@@ -69,8 +69,8 @@
     get('total').textContent = money(planning);
     get('shipping').textContent = (planningShipping ? 'Planungsstand inkl. ' + money(planningShipping) + ' Reichelt-Versand' : 'Planungsstand') +
       (open ? ' · ' + open + (open === 1 ? ' Preis offen' : ' Preise offen') : '');
-    get('height').textContent = isT2 ? 'ca. 11,5 / 12 HE' : 'ca. 8,5 / 8 HE';
-    get('height-note').textContent = isT2 ? 'Mit ICY BOX und Ablage' : '6,5 HE ohne Blindblende';
+    get('height').textContent = isT2 ? 'ca. 11,5 von 12 HE' : 'ca. 8,5 von 8 HE';
+    get('height-note').textContent = isT2 ? 'Platzbedarf mit ICY BOX und Ablage' : 'Mit Blende und getrennten Ablagen. Ohne Blende: 6,5 HE.';
     get('inventory').textContent = (items.length - remaining.length) + ' von ' + items.length;
     get('fit').textContent = fit[rack];
     get('rack-size').textContent = '10 Zoll · ' + (isT2 ? '12 HE' : '8 HE');

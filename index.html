@@ -13,22 +13,22 @@
       <h1 id="hl-title">Dein Homelab im Detail</h1>
       <div class="hl-controls">
         <label class="hl-theme"><span>Design</span>
-          <select id="hl-theme"><option value="dark">Dunkel</option><option value="light">Hell</option><option value="blueprint">Blueprint</option><option value="forest">Wald</option></select>
+          <select id="hl-theme"><option value="dark">Dunkel</option><option value="light">Hell</option><option value="blueprint">Blueprint</option><option value="forest">Wald</option><option value="graphite">Graphit</option><option value="twilight">Dämmerung</option><option value="sand">Sand</option><option value="ice">Eis</option></select>
         </label>
         <div class="hl-switcher" role="group" aria-label="Rackvariante">
-          <button id="hl-t1" type="button" aria-pressed="true">T1 <span>8 HE</span></button>
-          <button id="hl-t2" type="button" aria-pressed="false">T2 <span>12 HE</span></button>
+          <button id="hl-t1" type="button" aria-pressed="true">T1 <strong>8 HE</strong></button>
+          <button id="hl-t2" type="button" aria-pressed="false">T2 <strong>12 HE</strong></button>
         </div>
       </div>
     </div>
     <div class="hl-overview" aria-live="polite">
       <div><span>Noch einzuplanen</span><output id="hl-total"></output><small id="hl-shipping"></small></div>
-      <div><span>Geschätzte Rackbelegung</span><strong id="hl-height"></strong><small id="hl-height-note"></small></div>
+      <div><span>Benötigter Platz</span><strong id="hl-height"></strong><small id="hl-height-note"></small></div>
       <div><span>Dein Bestand</span><strong id="hl-inventory"></strong><small>Bauteile dieser Variante</small></div>
     </div>
     <div class="hl-layout">
       <section class="hl-panel" aria-labelledby="hl-rack-title">
-        <div class="hl-panel-header"><h2 id="hl-rack-title">Schematische Frontansicht</h2><span id="hl-rack-size" class="hl-tag"></span></div>
+        <div class="hl-panel-header"><h2 id="hl-rack-title">Schematische Frontansicht</h2><span id="hl-rack-size"></span></div>
         <figure>
           <div class="hl-stage">
             <div class="hl-rack" data-part="rack" role="img">
@@ -54,6 +54,7 @@
       </section>
       <section class="hl-panel hl-purchase" aria-labelledby="hl-list-title">
         <div class="hl-panel-header"><h2 id="hl-list-title">Einkauf &amp; Bestand</h2></div>
+        <div class="hl-shopping">
         <div class="hl-rows" id="hl-rows"></div>
         <div class="hl-detail" aria-labelledby="hl-product-name">
           <div class="hl-detail-head"><div><h3 id="hl-product-name"></h3><p id="hl-variant"></p></div>
@@ -62,6 +63,7 @@
           <p id="hl-detail"></p>
           <a id="hl-link" class="hl-shop" target="_blank" rel="noopener noreferrer">Zum Produkt bei <span id="hl-merchant"></span></a>
           <p id="hl-price-detail" class="hl-muted"></p>
+        </div>
         </div>
         <p class="hl-note">Planungspreise werden manuell gepflegt. Aktuelle Preise und Versandkosten findest du beim Händler.</p>
       </section>
